@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Room Management</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+<div class="container mt-5">
+
+<h2 class="mb-4">Sistem Reservasi Hotel</h2>
+
+<input type="text" id="search" class="form-control mb-3" placeholder="Cari kamar..." onkeyup="tampilkan()">
+
+<div class="card p-3 mb-4">
+<h5>Tambah / Edit Kamar</h5>
+<div class="row g-2">
+    <div class="col"><input id="nomor" class="form-control" placeholder="No Kamar"></div>
+    <div class="col">
+        <select id="tipe" class="form-control">
+            <option>Suite</option>
+            <option>Deluxe</option>
+            <option>Standard</option>
+        </select>
+    </div>
+    <div class="col"><input id="harga" type="number" class="form-control" placeholder="Harga"></div>
+    <div class="col"><input id="lantai" type="number" class="form-control" placeholder="Lantai"></div>
+    <div class="col">
+        <select id="status" class="form-control">
+            <option>Available</option>
+            <option>Occupied</option>
+            <option>Under Maintenance</option>
+        </select>
+    </div>
+    <div class="col">
+        <input type="file" id="foto" class="form-control">
+    </div>
+    <div class="col">
+        <button onclick="simpanData()" class="btn btn-primary w-100">Simpan</button>
+    </div>
+</div>
+</div>
+
+<table class="table table-bordered table-striped">
+<thead class="table-dark">
+<tr>
+    <th>No</th>
+    <th>Kamar</th>
+    <th>Tipe</th>
+    <th>Harga</th>
+    <th>Lantai</th>
+    <th>Status</th>
+    <th>Aksi</th>
+</tr>
+</thead>
+<tbody id="tabelData"></tbody>
+</table>
+
+</div>
+
+<div class="modal fade" id="detailModal">
+<div class="modal-dialog">
+<div class="modal-content p-3">
+<h4>Detail Kamar</h4>
+<div id="detailIsi"></div>
+</div>
+</div>
+</div>
+
+<script>
+let dataKamar = JSON.parse(localStorage.getItem("kamar")) || [];
+let editIndex = -1;
+
+function simpanLocal() {
+    localStorage.setItem("kamar", JSON.stringify(dataKamar));
+}
+
+function tampilkan() {
+    let keyword = document.getElementById("search").value.toLowerCase();
+    let html = "";
+
+    dataKamar.forEach((k, i) => {
+        if (k.nomor.toLowerCase().includes(keyword) || k.tipe.toLowerCase().includes(keyword)) {
+            html += `
+            <tr>
+                <td>${i+1}</td>
+                <td>${k.nomor}</td>
+                <td>${k.tipe}</td>
+                <td>${k.harga}</td>
+                <td>${k.lantai}</td>
+                <td>${k.status}</td>
+                <td>
+                    <button class="btn btn-info btn-sm" onclick="detail(${i})">Detail</button>
+                    <button class="btn btn-warning btn-sm" onclick="edit(${i})">Edit</button>
+                    <button class="btn btn-danger btn-sm" onclick="hapus(${i})">Hapus</button>
+                </td>
+            </tr>`;
+        }
+    });
+
+    document.getElementById("tabelData").innerHTML = html;
+}
+
+function simpanData() {
+    let file = document.getElementById("foto").files[0];
+
+    if (file) {
+        let reader = new FileReader();
+        reader.onload = function(e) {
+            prosesSimpan(e.target.result);
+        }
+        reader.readAsDataURL(file);
+    } else {
+        prosesSimpan(null);
+    }
+}
+
+function prosesSimpan(fotoBase64) {
+    let kamar = {
+        nomor: nomor.value,
+        tipe: tipe.value,
+        harga: harga.value,
+        lantai: lantai.value,
+        status: status.value,
+        foto: fotoBase64
+    };
+
+    if (editIndex === -1) {
+        dataKamar.push(kamar);
+    } else {
+        dataKamar[editIndex] = kamar;
+        editIndex = -1;
+    }
+
+    simpanLocal();
+    tampilkan();
+    resetForm();
+}
+
+function edit(i) {
+    let k = dataKamar[i];
+    nomor.value = k.nomor;
+    tipe.value = k.tipe;
+    harga.value = k.harga;
+    lantai.value = k.lantai;
+    status.value = k.status;
+    editIndex = i;
+}
+
+function hapus(i) {
+    dataKamar.splice(i,1);
+    simpanLocal();
+    tampilkan();
+}
+
+function detail(i) {
+    let k = dataKamar[i];
+    document.getElementById("detailIsi").innerHTML = `
+        <p><b>No:</b> ${k.nomor}</p>
+        <p><b>Tipe:</b> ${k.tipe}</p>
+        <p><b>Harga:</b> ${k.harga}</p>
+        <p><b>Lantai:</b> ${k.lantai}</p>
+        <p><b>Status:</b> ${k.status}</p>
+        ${k.foto ? `<img src="${k.foto}" class="img-fluid mb-2"/>` : ''}
+
+        <h6>Fasilitas</h6>
+        <ul>
+            <li>WiFi</li>
+            <li>AC</li>
+            <li>TV</li>
+        </ul>
+
+        <p><b>View:</b> City / Sea View</p>
+        <p><b>Cleaning:</b> 2026</p>
+    `;
+
+    new bootstrap.Modal(document.getElementById('detailModal')).show();
+}
+
+function resetForm() {
+    nomor.value = "";
+    harga.value = "";
+    lantai.value = "";
+    editIndex = -1;
+}
+
+tampilkan();
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
