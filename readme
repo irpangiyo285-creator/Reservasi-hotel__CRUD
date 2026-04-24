@@ -1,0 +1,115 @@
+# 🏨 Sistem Reservasi Hotel (Room Management)
+
+Aplikasi sederhana berbasis **HTML, JavaScript, dan Bootstrap** untuk mengelola data kamar hotel.
+Project ini dibuat untuk kebutuhan pembelajaran / tugas dengan fitur CRUD tanpa backend.
+
+---
+
+## 🚀 Fitur Utama
+
+* ✅ Tambah data kamar
+* ✅ Edit data kamar
+* ✅ Hapus data kamar
+* ✅ Lihat detail kamar (modal popup)
+* ✅ Upload & tampilkan foto kamar
+* ✅ Pencarian (search/filter)
+* ✅ Penyimpanan data menggunakan **LocalStorage**
+
+---
+
+## 🧰 Teknologi yang Digunakan
+
+* HTML5
+* JavaScript (Vanilla JS)
+* Bootstrap 5
+* LocalStorage (Browser)
+
+---
+
+## 📂 Struktur Project
+
+```
+project-folder/
+│
+└── index.html
+```
+
+> Semua kode berada dalam 1 file (simple & ringan)
+
+---
+
+## ▶️ Cara Menjalankan
+
+1. Download / clone project ini
+2. Buka folder project
+3. Klik 2x file `index.html`
+4. Aplikasi langsung berjalan di browser
+
+---
+
+## 💡 Cara Penggunaan
+
+### ➤ Menambah Data
+
+* Isi form pada bagian atas
+* Klik tombol **Simpan**
+
+### ➤ Edit Data
+
+* Klik tombol **Edit**
+* Ubah data pada form
+* Klik **Simpan**
+
+### ➤ Hapus Data
+
+* Klik tombol **Hapus**
+
+### ➤ Lihat Detail
+
+* Klik tombol **Detail**
+
+### ➤ Search
+
+* Ketik pada kolom pencarian untuk filter data
+
+---
+
+## ⚠️ Catatan Penting
+
+* Data hanya disimpan di **LocalStorage (browser)**
+* Data tidak tersimpan di database
+* Jika pindah perangkat / clear browser → data akan hilang
+
+---
+
+## 🎯 Tujuan Project
+
+Project ini dibuat untuk:
+
+* Pembelajaran dasar CRUD
+* Memahami manipulasi DOM JavaScript
+* Simulasi sistem manajemen kamar hotel
+
+---
+
+## 🔥 Pengembangan Selanjutnya
+
+Beberapa fitur yang bisa ditambahkan:
+
+* Login admin 🔐
+* Export ke Excel 📊
+* Integrasi database (MySQL / Firebase)
+* Backend (PHP / Laravel / Node.js)
+* Sistem booking/reservasi lengkap
+
+---
+
+## 👨‍💻 Author
+
+Dibuat oleh: **Irpan Giyo**
+
+---
+
+## 📜 Lisensi
+
+Project ini bebas digunakan untuk pembelajaran.
